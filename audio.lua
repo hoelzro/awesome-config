@@ -276,14 +276,19 @@ function audio.louder(delta)
     local default_sink = assert(pulse_core:Get('org.PulseAudio.Core1', 'FallbackSink'))
     local sink_proxy = assert(pulse_bus:proxy('org.PulseAudio.Core1.Device', default_sink))
 
-    local current_volume = assert(sink_proxy:Get('org.PulseAudio.Core1.Device', 'Volume'))[1]
+    local volumes = assert(sink_proxy:Get('org.PulseAudio.Core1.Device', 'Volume'))
+    local current_volume = volumes[1]
     local base_volume = assert(sink_proxy:Get('org.PulseAudio.Core1.Device', 'BaseVolume')) -- XXX cache this?
 
     -- XXX step size?
     current_volume = current_volume + (base_volume * delta / 100)
     current_volume = math.min(base_volume, math.max(0, current_volume))
 
-    local v = glib.Variant('au', { current_volume, current_volume }) -- XXX this sucks, but it'll do for now
+    for i = 1, #volumes do
+      volumes[i] = current_volume
+    end
+
+    local v = glib.Variant('au', volumes)
     assert(sink_proxy:Set('org.PulseAudio.Core1.Device', 'Volume', v))
   end, function(ok, err)
     if not ok then

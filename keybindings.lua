@@ -175,8 +175,9 @@ globalkeys = awful.util.table.join(
 
     key({                   }, "XF86AudioRaiseVolume", function() audio.louder(5) end),
     key({                   }, "XF86AudioLowerVolume", function() audio.quieter(5) end),
-    key({                   }, "F23", function() audio.quieter(1) end),
-    key({                   }, "F24", function() audio.louder(1) end),
+    key({                   }, "XF86Launch9", function() audio.quieter(1) end),
+    key({                   }, "F18", function() audio.quieter(1) end),
+    key({                   }, "F19", function() audio.louder(1) end),
     key({                   },        "XF86AudioMute", audio.togglemute),
 
     key({                   },        "XF86AudioNext", audio.next),
